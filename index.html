@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cool Copy Button</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            padding: 40px;
+        }
+
+        .box {
+            background: #1c1c1c;
+            padding: 20px;
+            border-radius: 12px;
+            width: 300px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.6);
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 18px;
+            background: #00c853;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #00e676;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <input type="number" id="amountInput" placeholder="Enter amount...">
+    <button onclick="copyAmount()">Copy Amount</button>
+</div>
+
+<script>
+function copyAmount() {
+    let amount = document.getElementById("amountInput").value;
+
+    if (!amount) {
+        alert("Please enter an amount!");
+        return;
+    }
+
+    navigator.clipboard.writeText(amount);
+    alert("Copied: " + amount);
+}
+</script>
+
+</body>
+</html>
